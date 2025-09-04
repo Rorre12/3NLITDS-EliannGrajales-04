@@ -51,7 +51,7 @@ namespace _3NLITDS_EliannGrajales_04
             string datos = $"nombre:{nombre}\r\n Apellidos:{apellidos}\r\n telefono:{telefono}\r\n estatura:{estatura}\r\n edad:{edad}\r\n" +
                 $"genero: {genero}\r\n";
             MessageBox.Show(datos, "valores guardados", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            
+            //aa
         }
     }
 }
