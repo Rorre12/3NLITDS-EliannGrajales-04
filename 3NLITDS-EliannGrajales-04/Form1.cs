@@ -4,7 +4,9 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Runtime.Remoting;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -15,6 +17,43 @@ namespace _3NLITDS_EliannGrajales_04
         public Form1()
         {
             InitializeComponent();
+            tbnombre.TextChanged += validarNombre;
+            tbapellidos.TextChanged += validarApellido;
+            tbedad.TextChanged += validarEdad;
+            tbestatura.TextChanged += validarEstatura;
+            tbtelefono.Leave += validarTelefono;
+        }
+
+        private void validarNombre (object sender, EventArgs e)
+        {
+            TextBox textBox = (TextBox)sender;
+            if (!esenterovalido(textBox.Text))
+            {
+                MessageBox.Show("por favor ingrese un nombre valido", "ERROR");
+                textBox.Clear();
+            }
+        }
+
+        private bool esenterovalido(string valor)
+        {
+            return Regex.IsMatch(valor, @"^[a-zA-Z\s]+$");
+        }
+
+        private void validarApellido(object sender, EventArgs e)
+        {
+
+        }
+        private void validarEdad(object sender, EventArgs e)
+        {
+
+        }
+        private void validarEstatura(object sender, EventArgs e)
+        {
+
+        }
+        private void validarTelefono(object sender, EventArgs e)
+        {
+
         }
 
         private void btncancelar_Click(object sender, EventArgs e)
