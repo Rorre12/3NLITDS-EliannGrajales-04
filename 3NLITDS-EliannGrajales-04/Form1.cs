@@ -52,6 +52,7 @@ namespace _3NLITDS_EliannGrajales_04
                 $"genero: {genero}\r\n";
             MessageBox.Show(datos, "valores guardados", MessageBoxButtons.OK, MessageBoxIcon.Information);
             //aa
+            //ss
         }
     }
 }
