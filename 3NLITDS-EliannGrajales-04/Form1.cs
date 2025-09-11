@@ -24,7 +24,32 @@ namespace _3NLITDS_EliannGrajales_04
             tbtelefono.Leave += validarTelefono;
         }
 
-        private void validarNombre (object sender, EventArgs e)
+        private bool esenterovalido(string valor)
+        {
+            return Regex.IsMatch(valor, @"^[a-zA-Z\s]+$");
+        }
+
+        private bool edadvalida(string valor)
+        {
+            return false;
+        }
+
+        private bool telefonovalida(string valor)
+        {
+            return false;
+        }
+
+        private void validarNombre(object sender, EventArgs e)
+        {
+            TextBox textBox = (TextBox)sender;
+            if (!esenterovalido(textBox.Text))
+            {
+                MessageBox.Show("por favor ingrese un nombre valido", "ERROR");
+                textBox.Clear();
+            
+            }
+        }
+        private void validarApellido(object sender, EventArgs e)
         {
             TextBox textBox = (TextBox)sender;
             if (!esenterovalido(textBox.Text))
@@ -34,15 +59,6 @@ namespace _3NLITDS_EliannGrajales_04
             }
         }
 
-        private bool esenterovalido(string valor)
-        {
-            return Regex.IsMatch(valor, @"^[a-zA-Z\s]+$");
-        }
-
-        private void validarApellido(object sender, EventArgs e)
-        {
-
-        }
         private void validarEdad(object sender, EventArgs e)
         {
 
