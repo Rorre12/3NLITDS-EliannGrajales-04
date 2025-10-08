@@ -31,12 +31,12 @@ namespace _3NLITDS_EliannGrajales_04
 
         private bool edadvalida(string valor)
         {
-            return false;
+            return Regex.IsMatch(valor, @"^[0-9]+$");
         }
 
         private bool telefonovalida(string valor)
         {
-            return false;
+            return Regex.IsMatch(valor, @"^[0-9]+$");
         }
 
         private void validarNombre(object sender, EventArgs e)
@@ -61,15 +61,25 @@ namespace _3NLITDS_EliannGrajales_04
 
         private void validarEdad(object sender, EventArgs e)
         {
-
+            TextBox textBox = (TextBox)sender;
+            if (!edadvalida(textBox.Text))
+            {
+                MessageBox.Show("por favor ingrese una edad valida", "ERROR");
+                textBox.Clear();
+            }
         }
         private void validarEstatura(object sender, EventArgs e)
         {
-
+            
         }
         private void validarTelefono(object sender, EventArgs e)
         {
-
+            TextBox textBox = (TextBox)sender;
+            if (!telefonovalida(textBox.Text))
+            {
+                MessageBox.Show("por favor ingrese una edad valida", "ERROR");
+                textBox.Clear();
+            }
         }
 
         private void btncancelar_Click(object sender, EventArgs e)
@@ -103,7 +113,7 @@ namespace _3NLITDS_EliannGrajales_04
             {
                 genero = "no seleccionado";
             }
-            string datos = $"nombre:{nombre}\r\n Apellidos:{apellidos}\r\n telefono:{telefono}\r\n estatura:{estatura}\r\n edad:{edad}\r\n" +
+            string datos = $"nombre:{nombre}\n Apellidos:{apellidos}\r\n telefono:{telefono}\r\n estatura:{estatura}\r\n edad:{edad}\r\n" +
                 $"genero: {genero}\r\n";
             MessageBox.Show(datos, "valores guardados", MessageBoxButtons.OK, MessageBoxIcon.Information);
             //aa
