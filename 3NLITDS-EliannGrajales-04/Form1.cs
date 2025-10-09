@@ -13,7 +13,7 @@ using MySql.Data.MySqlClient;
 
 namespace _3NLITDS_EliannGrajales_04
 {
-    public partial class Form1: Form
+    public partial class Form1 : Form
     {
         string ConexionSQL = "Server=localhost;Port=3306;Database=3nlitdselianngrajales07;Uid=root;Pwd=1234;";
         public Form1()
@@ -28,23 +28,23 @@ namespace _3NLITDS_EliannGrajales_04
 
         private void insertarregistro(string nombre, string apellidos, string telefono, decimal estatura, int edad, string genero)
         {
-                using (MySqlConnection conexion = new MySqlConnection(ConexionSQL))
+            using (MySqlConnection conexion = new MySqlConnection(ConexionSQL))
+            {
+                conexion.Open();
+                string insertquery = "INSERT INTO registros (nombre, apellidos, telefono, estatura, edad, genero) VALUES (@nombre, @apellidos, @telefono, @estatura, @edad, @genero)";
+                using (MySqlCommand comando = new MySqlCommand(insertquery, conexion))
                 {
-                    conexion.Open();
-                    string insertquery = "INSERT INTO registros (nombre, apellidos, telefono, estatura, edad, genero) VALUES (@nombre, @apellidos, @telefono, @estatura, @edad, @genero)";
-                    using (MySqlCommand comando = new MySqlCommand(insertquery, conexion))
-                    {
-                        comando.Parameters.AddWithValue("@nombre", nombre);
-                        comando.Parameters.AddWithValue("@apellidos", apellidos);
-                        comando.Parameters.AddWithValue("@edad", edad);
-                        comando.Parameters.AddWithValue("@genero", genero);
-                        comando.Parameters.AddWithValue("@estatura", estatura);
-                        comando.Parameters.AddWithValue("@telefono", telefono);
-                        comando.ExecuteNonQuery();
-                    }
-                    conexion.Close();
-                }            
-           
+                    comando.Parameters.AddWithValue("@nombre", nombre);
+                    comando.Parameters.AddWithValue("@apellidos", apellidos);
+                    comando.Parameters.AddWithValue("@edad", edad);
+                    comando.Parameters.AddWithValue("@genero", genero);
+                    comando.Parameters.AddWithValue("@estatura", estatura);
+                    comando.Parameters.AddWithValue("@telefono", telefono);
+                    comando.ExecuteNonQuery();
+                }
+                conexion.Close();
+            }
+
         }
 
         private bool esenterovalido(string valor)
@@ -69,7 +69,7 @@ namespace _3NLITDS_EliannGrajales_04
             {
                 MessageBox.Show("por favor ingrese un nombre valido", "ERROR");
                 textBox.Clear();
-            
+
             }
         }
         private void validarApellido(object sender, EventArgs e)
@@ -93,7 +93,7 @@ namespace _3NLITDS_EliannGrajales_04
         }
         private void validarEstatura(object sender, EventArgs e)
         {
-            
+
         }
         private void validarTelefono(object sender, EventArgs e)
         {
@@ -128,7 +128,8 @@ namespace _3NLITDS_EliannGrajales_04
             if (rbhombre.Checked)
             {
                 genero = "masculino";
-            }else if (rbmujer.Checked)
+            }
+            else if (rbmujer.Checked)
             {
                 genero = "femenino";
             }
