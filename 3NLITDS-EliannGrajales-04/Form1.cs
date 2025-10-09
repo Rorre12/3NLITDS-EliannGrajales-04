@@ -15,6 +15,7 @@ namespace _3NLITDS_EliannGrajales_04
 {
     public partial class Form1: Form
     {
+        string ConexionSQL = "Server=localhost;PORT3306;Database=3nlitdselianngrajales07;Uid=root;Pwd=;";
         public Form1()
         {
             InitializeComponent();
@@ -23,6 +24,29 @@ namespace _3NLITDS_EliannGrajales_04
             tbedad.TextChanged += validarEdad;
             tbestatura.TextChanged += validarEstatura;
             tbtelefono.Leave += validarTelefono;
+        }
+
+        private void insertarregistro(string nombre, string apellido, int edad, string genero, decimal estatura, string telefono)
+        {
+                using (MySqlConnection conexion = new MySqlConnection(ConexionSQL))
+                {
+                    conexion.Open();
+                    string insertquery = "INSERT INTO registros (nombre, apellido, edad, genero, estatura, telefono) VALUES (@nombre, @apellido, @edad, @genero, @estatura, @telefono)";
+                    using (MySqlCommand comando = new MySqlCommand(insertquery, conexion))
+                    {
+                        comando.Parameters.AddWithValue("@nombre", nombre);
+                        comando.Parameters.AddWithValue("@apellido", apellido);
+                        comando.Parameters.AddWithValue("@edad", edad);
+                        comando.Parameters.AddWithValue("@genero", genero);
+                        comando.Parameters.AddWithValue("@estatura", estatura);
+                        comando.Parameters.AddWithValue("@telefono", telefono);
+                        comando.ExecuteNonQuery();
+                    }
+                    conexion.Close();
+                }
+                
+            
+           
         }
 
         private bool esenterovalido(string valor)
@@ -116,9 +140,8 @@ namespace _3NLITDS_EliannGrajales_04
             }
             string datos = $"nombre:{nombre}\n Apellidos:{apellidos}\r\n telefono:{telefono}\r\n estatura:{estatura}\r\n edad:{edad}\r\n" +
                 $"genero: {genero}\r\n";
-            MessageBox.Show(datos, "valores guardados", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            //aa
-            //ss
+            //MessageBox.Show(datos, "valores guardados", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show("Registro insertado correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 }
